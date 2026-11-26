@@ -1,9 +1,7 @@
 import type { AttributeDef, SiiClass } from './structure'
 
 export enum ScsFileExt {
-  // eslint-disable-next-line no-unused-vars
   SII = '.sii',
-  // eslint-disable-next-line no-unused-vars
   SUI = '.sui',
 }
 

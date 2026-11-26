@@ -21,7 +21,11 @@ export const config = [
     },
     rules: {
       "prettier/prettier": "warn",
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      // The core rule doesn't understand TypeScript (parameter names in
+      // function types, constructor parameter properties); typescript-eslint's
+      // own version does, and its recommended config already turns the core
+      // one off.
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
