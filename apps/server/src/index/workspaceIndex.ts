@@ -19,7 +19,9 @@ import { texturePathRefs } from './texturePaths'
  * past the current file.
  *
  * Names starting with "." are nameless units: they exist only in their
- * file (wiki). So are `_nameless.*`, which is how SCS's tools write them
+ * file (wiki), as the game reads it: with its @includes pasted in, so
+ * they're looked up in the files read with it (readWith()). So are
+ * `_nameless.*`, kept to their own file, which is how SCS's tools write them
  * out: in ATS 1.61 the same `_nameless.*` name is defined in dozens of
  * files with different content (`_nameless._.window`: 39), so they can't
  * be one unit each. Every other name is one name for the whole game; the
@@ -200,9 +202,7 @@ export class WorkspaceIndex {
     fromUri: string
   ): { file: IndexedFile; unit: IndexedUnit }[] {
     const bare = unquote(name)
-    const files = isFileLocalName(bare)
-      ? [this.get(fromUri)].filter(isDefined)
-      : this.files.values()
+    const files = this.scopeOf(bare, fromUri)
     const result: { file: IndexedFile; unit: IndexedUnit }[] = []
     for (const file of files)
       for (const unit of file.units)
@@ -217,9 +217,7 @@ export class WorkspaceIndex {
     isPointer: PointerCheck
   ): Promise<{ file: IndexedFile; value: ValueCandidate }[]> {
     const bare = unquote(name)
-    const files = isFileLocalName(bare)
-      ? [this.get(fromUri)].filter(isDefined)
-      : [...this.files.values()]
+    const files = [...this.scopeOf(bare, fromUri)]
     const result: { file: IndexedFile; value: ValueCandidate }[] = []
     for (const file of files) {
       for (const value of file.values) {
@@ -276,6 +274,29 @@ export class WorkspaceIndex {
    * file linked by @include counted).
    */
   namelessUnitsAround(file: IndexedFile): Set<string> | undefined {
+    const { files, complete } = this.readWith(file)
+    if (!complete) return undefined
+    const names = new Set<string>()
+    for (const member of files)
+      if (member !== file)
+        for (const unit of member.units) {
+          const name = unquote(unit.name)
+          if (name.startsWith('.')) names.add(name)
+        }
+    return names
+  }
+
+  /**
+   * The files `file` is read with, itself included: up to each .sii it
+   * ends up in (itself, or every .sii that includes it, through other
+   * .sui too), then down from each through every include. Where a file
+   * local name (".x") can be defined or pointed to. `complete` is false
+   * when one of them isn't indexed (an @include of a file not in the
+   * index, or a .sui no indexed file includes); `files` still has the
+   * ones that are.
+   */
+  readWith(file: IndexedFile): { files: Set<IndexedFile>; complete: boolean } {
+    let complete = true
     // Up: the .sii this file ends up in.
     const tops = new Set<IndexedFile>()
     const seenUp = new Set<IndexedFile>([file])
@@ -284,7 +305,7 @@ export class WorkspaceIndex {
       const current = up.pop()!
       const includers = this.includers.get(current.key)
       if (!includers?.size) {
-        if (current.key.endsWith('.sui')) return undefined
+        if (current.key.endsWith('.sui')) complete = false
         tops.add(current)
         continue
       }
@@ -295,27 +316,35 @@ export class WorkspaceIndex {
         }
     }
     // Down: each of them with every file it includes.
-    const seen = new Set<IndexedFile>(tops)
+    const files = new Set<IndexedFile>(tops)
     const down = [...tops]
     while (down.length > 0) {
       const current = down.pop()!
       for (const include of current.includes) {
         const target = this.files.get(include.target)
-        if (!target) return undefined
-        if (!seen.has(target)) {
-          seen.add(target)
+        if (!target) {
+          complete = false
+          continue
+        }
+        if (!files.has(target)) {
+          files.add(target)
           down.push(target)
         }
       }
     }
-    const names = new Set<string>()
-    for (const member of seen)
-      if (member !== file)
-        for (const unit of member.units) {
-          const name = unquote(unit.name)
-          if (name.startsWith('.')) names.add(name)
-        }
-    return names
+    return { files, complete }
+  }
+
+  /** Where a name can be defined or pointed to, seen from `fromUri`: the
+   *  files read with it for a nameless one, every file otherwise. */
+  private scopeOf(name: string, fromUri: string): Iterable<IndexedFile> {
+    if (!isFileLocalName(name)) return this.files.values()
+    const from = this.get(fromUri)
+    if (!from) return []
+    // `_nameless.*` (SCS's tools) stays in its file: the same name is in
+    // dozens of files with different content, so it isn't known to work
+    // like ".x" across @include.
+    return name.startsWith('.') ? this.readWith(from).files : [from]
   }
 
   private setFromBytes(filePath: string, bytes: Uint8Array): void {
@@ -514,10 +543,6 @@ function innerRange(text: string, range: SiiRange): SiiRange {
 
 function fileKey(filePath: string): string {
   return path.resolve(filePath).toLowerCase()
-}
-
-function isDefined<T>(value: T | undefined): value is T {
-  return value !== undefined
 }
 
 /** .sii/.sui for everything; .mat, text .tobj and .soundref for their paths

@@ -79,8 +79,10 @@ export async function findReferences(
 
 /**
  * Every edit renaming `name` to `newName`: its definitions and the
- * pointers to it, in the open folders. Quotes stay as written. A file-
- * local name (".x") is renamed in its file only. Undefined when the name
+ * pointers to it, in the open folders. Quotes stay as written. A
+ * nameless one (".x") is renamed in the files read with this one
+ * (WorkspaceIndex.readWith()), once renameConflict() finds that safe;
+ * `_nameless.*` in its file only. Undefined when the name
  * isn't defined in the open folders: only pointers would change, and the
  * unit they point to (in the game, or another mod) would keep its name.
  */
@@ -97,6 +99,42 @@ export async function renameEdits(
     ...definitions,
     ...(await findReferences(index, name, fromUri, isPointer, false)),
   ]
+}
+
+/**
+ * Why a nameless unit (".x") can't be renamed safely from `fromUri`, or
+ * undefined when it can. Its pointers may be in a .sui that other files
+ * include too, each with its own unit of that name (two trucks sharing a
+ * fragment): renaming one would break the others. So every file the
+ * rename would touch must see exactly one unit of that name.
+ */
+export async function renameConflict(
+  index: WorkspaceIndex,
+  name: string,
+  fromUri: string,
+  isPointer: PointerCheck
+): Promise<string | undefined> {
+  if (!name.startsWith('.')) return undefined
+  const touched = new Map<string, IndexedFile>()
+  for (const location of await findReferences(
+    index,
+    name,
+    fromUri,
+    isPointer,
+    true
+  ))
+    touched.set(location.file.key, location.file)
+  for (const file of touched.values()) {
+    const definitions = index.definitions(name, file.uri)
+    if (definitions.length <= 1) continue
+    const where = [...new Set(definitions.map((d) => baseName(d.file)))].sort()
+    return `Can't rename "${name}" safely: ${baseName(file)} is read with more than one unit of that name (in ${where.join(', ')}). Rename them by hand.`
+  }
+  return undefined
+}
+
+function baseName(file: IndexedFile): string {
+  return file.filePath.split(/[\\/]/).pop() ?? file.filePath
 }
 
 /** Why `newName` can't be a unit name, or undefined when it can: the

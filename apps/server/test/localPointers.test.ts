@@ -1,12 +1,13 @@
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { URI } from 'vscode-uri'
 import { TextDocument } from 'vscode-languageserver-textdocument'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { checkDocument } from '../src/diagnostic'
 import { fragmentClassName } from '../src/index/fragments'
-import { WorkspaceIndex } from '../src/index/workspaceIndex'
+import { renameConflict, renameEdits } from '../src/index/navigation'
+import { WorkspaceIndex, type PointerCheck } from '../src/index/workspaceIndex'
 import type {
   SchemaAttributeDef,
   SchemaFileContent,
@@ -188,6 +189,87 @@ describe('WorkspaceIndex.namelessUnitsAround', () => {
   it('gives up on a .sui nothing includes', () => {
     expect(
       index.namelessUnitsAround(file('def/truck/orphan.sui'))
+    ).toBeUndefined()
+  })
+})
+
+describe('navigation of nameless units across @include', () => {
+  let mod: string
+  const index = new WorkspaceIndex()
+  const isPointer: PointerCheck = async (_className, key) => key === 'wheels'
+  const uri = (relative: string) => URI.file(join(mod, relative)).toString()
+  const names = (files: { file: { filePath: string } }[]) =>
+    files.map(({ file }) => basename(file.filePath)).sort()
+
+  beforeAll(async () => {
+    mod = await mkdtemp(join(tmpdir(), 'scs-nameless-nav-test-'))
+    await writeFile(join(mod, 'manifest.sii'), 'SiiNunit\n{\n}\n')
+    await mkdir(join(mod, 'def'), { recursive: true })
+    const put = (relative: string, text: string) =>
+      writeFile(join(mod, relative), text)
+    await put(
+      'def/a.sii',
+      'SiiNunit\n{\n@include "wheels.sui"\ntruck : truck.a {\n@include "parts.sui"\n}\n}\n'
+    )
+    await put('def/wheels.sui', 'wheel : .w0 {\n}\n')
+    await put('def/parts.sui', 'wheels[]: .w0\n')
+    // Two trucks, each with its own .s0, sharing the fragment that points to it.
+    for (const name of ['x', 'y'])
+      await put(
+        `def/${name}.sii`,
+        `SiiNunit\n{\nwheel : .s0 {\n}\ntruck : truck.${name} {\n@include "shared.sui"\n}\n}\n`
+      )
+    await put('def/shared.sui', 'wheels[]: .s0\n')
+    await index.scan([mod], () => false)
+  })
+  afterAll(() => rm(mod, { recursive: true, force: true }))
+
+  it('finds the definition in another file read with this one', () => {
+    expect(names(index.definitions('.w0', uri('def/parts.sui')))).toEqual([
+      'wheels.sui',
+    ])
+  })
+
+  it('finds pointers in the fragments of the file that includes it', async () => {
+    const refs = await index.references('.w0', uri('def/wheels.sui'), isPointer)
+    expect(names(refs)).toEqual(['parts.sui'])
+  })
+
+  it('renames across the files when only one unit has the name', async () => {
+    expect(
+      await renameConflict(index, '.w0', uri('def/a.sii'), isPointer)
+    ).toBeUndefined()
+    const edits = await renameEdits(
+      index,
+      '.w0',
+      '.w9',
+      uri('def/a.sii'),
+      isPointer
+    )
+    expect(edits?.map((e) => basename(e.file.filePath)).sort()).toEqual([
+      'parts.sui',
+      'wheels.sui',
+    ])
+  })
+
+  it('shows every unit of the name a shared fragment sees', () => {
+    expect(names(index.definitions('.s0', uri('def/shared.sui')))).toEqual([
+      'x.sii',
+      'y.sii',
+    ])
+  })
+
+  it('refuses to rename when a file it touches sees two units of the name', async () => {
+    expect(
+      await renameConflict(index, '.s0', uri('def/x.sii'), isPointer)
+    ).toBe(
+      'Can\'t rename ".s0" safely: shared.sui is read with more than one unit of that name (in x.sii, y.sii). Rename them by hand.'
+    )
+  })
+
+  it('keeps named units out of the check', async () => {
+    expect(
+      await renameConflict(index, 'truck.x', uri('def/x.sii'), isPointer)
     ).toBeUndefined()
   })
 })

@@ -48,7 +48,12 @@ Ponha o cursor no nome de uma unit e aperte :kbd[F2]. Digite o nome novo e apert
 - O nome novo tem que ser válido: as mesmas regras dos
   [diagnósticos](./diagnostics.mdx#nomes). Um nome inválido é recusado, com o motivo.
 - Units sem nome (`.x`) também podem ser renomeadas. Elas só existem no próprio
-  arquivo.
+  arquivo e nos arquivos que ele inclui com `@include` (ou, para um `.sui`, nos
+  arquivos que o incluem), e é lá que o Go to Definition, o Find References e o
+  Rename procuram por elas.
+- Quando um `.sui` é incluído por vários arquivos, cada um com a sua unit de mesmo
+  nome, renomear uma quebraria as outras, então o renomear é recusado, com o motivo.
+  O Go to Definition mostra todas.
 - Uma unit que não é definida nas pastas abertas, como uma unit do jogo, não pode ser
   renomeada.
 

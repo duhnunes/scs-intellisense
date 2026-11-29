@@ -46,7 +46,12 @@ Put the cursor on a unit name and press :kbd[F2]. Type the new name and press
 
 - The new name must be valid: the same rules as the [diagnostics](./diagnostics.mdx#names).
   An invalid name is refused with the reason.
-- Nameless units (`.x`) can be renamed too. They exist only in their own file.
+- Nameless units (`.x`) can be renamed too. They exist only in their own file and
+  the files it `@include`s (or, for a `.sui`, the files that include it), and that's
+  where Go to Definition, Find References and Rename look for them.
+- When a `.sui` is included by several files, each with its own unit of the same
+  name, renaming one would break the others, so the rename is refused with the
+  reason. Go to Definition shows all of them.
 - A unit that isn't defined in the open folders, such as one of the game's units,
   can't be renamed.
 

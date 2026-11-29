@@ -23,6 +23,7 @@ import {
   findDefinitions,
   findReferences,
   nameAt,
+  renameConflict,
   renameEdits,
   renameProblem,
   type Location,
@@ -319,6 +320,13 @@ export function registerIndex(
         ErrorCodes.InvalidRequest,
         `"${found.name}" isn't defined in the open folders (it's the game's, or another mod's), so it can't be renamed here`
       )
+    const conflict = await renameConflict(
+      index,
+      found.name,
+      file.uri,
+      isPointer
+    )
+    if (conflict) throw new ResponseError(ErrorCodes.InvalidRequest, conflict)
     return {
       range: {
         start: file.document.positionAt(found.range.start),
@@ -338,7 +346,9 @@ export function registerIndex(
       isPointer
     )
     if (!found) return null
-    const problem = renameProblem(params.newName)
+    const problem =
+      renameProblem(params.newName) ??
+      (await renameConflict(index, found.name, file.uri, isPointer))
     if (problem) throw new ResponseError(ErrorCodes.InvalidParams, problem)
 
     const locations = await renameEdits(
