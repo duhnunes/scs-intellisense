@@ -8,6 +8,7 @@ import {
   type DocumentLink,
 } from 'vscode-languageclient/node'
 import { registerBugReportCommand } from './bugReport'
+import { registerReportIssueCommand } from './reportIssue'
 import {
   ConfigManager,
   describeSettings,
@@ -107,6 +108,7 @@ export function activate(context: vscode.ExtensionContext) {
   registerWorkspaceFormatCommands(context, client, log)
   registerFormatOnSave(context, client)
   registerBugReportCommand(context, log)
+  registerReportIssueCommand(context, log)
 
   context.subscriptions.push(
     vscode.commands.registerCommand('scsIntellisense.showOutput', () =>

@@ -12,7 +12,9 @@ const REPORT_LOG_LINES = 50
 /**
  * "Copy Bug Report Info": copies what a bug report needs (versions,
  * settings, recent log) to the clipboard, so users paste one block into
- * an issue or the forum topic instead of collecting it by hand.
+ * an issue or the forum topic instead of collecting it by hand. Works
+ * without a GitHub account (the SCS forum topic takes it too).
+ * "Report Issue on GitHub" (reportIssue.ts) builds on the same report.
  */
 export function registerBugReportCommand(
   context: vscode.ExtensionContext,
@@ -35,15 +37,17 @@ export function registerBugReportCommand(
   )
 }
 
-function buildReport(
+/** Versions, settings and the last `logLines` log entries, as Markdown. */
+export function buildReport(
   context: vscode.ExtensionContext,
-  log: ExtensionLog
+  log: ExtensionLog,
+  logLines = REPORT_LOG_LINES
 ): string {
   const settings = vscode.workspace.getConfiguration('scs-intellisense')
   const onOff = (key: string, fallback: boolean) =>
     settings.get<boolean>(key, fallback) ? 'on' : 'off'
   const editor = vscode.window.activeTextEditor
-  const entries = log.recentEntries().slice(-REPORT_LOG_LINES)
+  const entries = log.recentEntries().slice(-logLines)
 
   // The indentation the formatter would use for the active file: it
   // follows the editor, so it matters for formatting bugs.
@@ -60,8 +64,8 @@ function buildReport(
     `- Extension: ${context.extension.packageJSON.version}`,
     `- VS Code: ${vscode.version}`,
     `- OS: ${os.type()} ${os.release()} (${process.arch})`,
-    `- Completion: ${onOff('completion.enabled', false)}`,
-    `- Hover: ${onOff('hover.enabled', false)}`,
+    `- Completion: ${onOff('completion.enabled', true)}`,
+    `- Hover: ${onOff('hover.enabled', true)}`,
     `- Formatter: ${onOff('formatter.enabled', false)} (format on save: ${onOff('formatter.formatOnSave', true)}, brace style: ${settings.get('formatter.braceStyle', '1tbs')}, indent units: ${onOff('formatter.indentUnits', true)}, indentation: ${indentText})`,
     `- Diagnostics shown: ${settings.get<string[]>('diagnostics.enabledSeverities', []).join(', ')}`,
     `- File moves: auto save ${onOff('fileMoves.autoSave', true)} (always: ${settings.get<string[]>('fileMoves.alwaysSave', ['.mat']).join(', ') || 'none'}, above ${settings.get<number>('fileMoves.saveAbove', 6)} files, notify: ${onOff('fileMoves.notify', true)})`,

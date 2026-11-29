@@ -20,7 +20,7 @@ VS Code ── apps/client ──(LSP over IPC)── apps/server
 - `src/configManager.ts` sends every setting to the server when any of them changes (`serverSettings()`, also used at startup), and registers **Refresh Schema Database**.
 - `src/workspaceFormat.ts` implements **Check Formatting of All Files** and **Format All Files**: it finds the files, asks for confirmation, applies edits to open editors and writes the report. Reading, formatting and writing files happen in the server.
 - `src/formatOnSave.ts` formats `.sii`/`.sui` on save, asking the server for the edits.
-- `src/log.ts` is the **SCS IntelliSense** log channel (see [Logging](#logging)); `src/bugReport.ts` implements **Copy Bug Report Info**.
+- `src/log.ts` is the **SCS IntelliSense** log channel (see [Logging](#logging)); `src/bugReport.ts` implements **Copy Bug Report Info** and `src/reportIssue.ts` implements **Report Issue on GitHub**: a webview form (title, Markdown description prefilled with the same report) whose **Preview on GitHub** opens `issues/new?title=&body=` in the browser; a body that would make the URL longer than 7,000 characters goes to the clipboard instead. VS Code's own issue reporter (`workbench.action.openIssueReporter`) was tried first: its wizard serves all of VS Code and left the extension unselected even with `extensionId` and `issueSource` (VS Code 1.148). It's an addition to the copy command, which needs no GitHub account.
 - `package.json` is the extension manifest: languages, grammars, settings, commands.
 - `syntaxes/` holds a minimal TextMate grammar that only marks comments and strings. All real coloring comes from the server's semantic tokens; the grammar exists because VS Code's bracket pair colorization and bracket matching skip brackets inside comments and strings, and they learn what those are only from a TextMate grammar.
 
@@ -73,7 +73,7 @@ logger.warn('SCHEMA_FETCH_FAILED', `Schema fetch failed for "${name}" (offline?)
 
 Pick the level by who needs it: if a user who never had a problem would see the line on every save or every keystroke, it's `debug`.
 
-The client keeps the last 200 entries of every level, including the ones filtered out of the channel. **Copy Bug Report Info** puts the last 50 into the report, with versions and settings.
+The client keeps the last 200 entries of every level, including the ones filtered out of the channel. **Copy Bug Report Info** puts the last 50 into the report, with versions and settings; **Report Issue on GitHub** the last 20, because the body travels in the GitHub URL.
 
 ## The reader in short
 

@@ -310,7 +310,6 @@ export default function Home({
           <Card
             icon={ICONS.info}
             title={t('Hover Info')}
-            badge={t('Experimental')}
             text={t(
               "An attribute's type and what it does, without leaving the editor."
             )}
@@ -386,9 +385,7 @@ export default function Home({
           >
             <ul className="list-disc space-y-1.5 ps-5 text-sm text-muted-foreground marker:text-(--rdx-highlighting)">
               {[
-                t(
-                  'Completion for classes, attributes, values and paths (experimental)'
-                ),
+                t('Completion for classes, attributes, values and paths'),
                 t('Go to Definition, Find References and Rename'),
                 t('Quick fixes for common mistakes'),
                 t('A formatter that never changes your content (experimental)'),

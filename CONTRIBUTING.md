@@ -51,4 +51,4 @@ The [developer docs](./docs/README.md) explain the code. Good places to start:
 
 Code, comments and commit messages are in English.
 
-New features that aren't proven on real files yet go behind a setting that is **off by default**, like completion, hover and the formatter today.
+New features that aren't proven on real files yet go behind a setting that is **off by default**, like the formatter today (completion and hover were, until they had been used on real mods).

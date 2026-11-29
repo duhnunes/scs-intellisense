@@ -1,19 +1,17 @@
 ---
 title: Recursos experimentais
-description: Ligue o autocompletar, o hover e o formatador.
+description: Ligue o formatador.
 order: 4
 ---
 
-Três recursos vêm **desligados** enquanto são testados em mais mods:
+Um recurso vem **desligado** enquanto é testado em mais mods:
 
 | Recurso | O que faz |
 | :------ | :-------- |
-| [Autocompletar](../02-features/completion.mdx) | Sugere nomes de classe, chaves de atributo, valores, units e arquivos enquanto você digita |
-| [Hover](../02-features/completion.mdx#hover) | Mostra o que é uma classe ou um atributo quando você passa o mouse sobre ele |
 | [Formatador](../02-features/formatter.mdx) | Corrige indentação, chaves e espaços |
 
-Todo o resto (realce, diagnósticos, correções rápidas, navegação, atualização de
-caminhos) fica sempre ligado.
+Todo o resto (realce, diagnósticos, correções rápidas, autocompletar, hover,
+navegação, atualização de caminhos) já vem ligado.
 
 ## Como ligar
 
@@ -24,8 +22,7 @@ caminhos) fica sempre ligado.
 1. Abra as configurações com :kbd[Ctrl + ,].
 2. Digite `@ext:DuHNunes.scs-intellisense` na busca para ver só as configurações
    desta extensão.
-3. Marque **Completion: Enabled**, **Hover: Enabled** e **Formatter: Enabled**, as
-   que você quiser.
+3. Marque **Formatter: Enabled**.
 
 ### settings.json
 
@@ -33,15 +30,14 @@ Abra a Paleta de Comandos (:kbd[Ctrl + Shift + P]), rode **Preferences: Open Use
 Settings (JSON)** e adicione:
 
 ```json title="settings.json"
-"scs-intellisense.completion.enabled": true,
-"scs-intellisense.hover.enabled": true,
 "scs-intellisense.formatter.enabled": true
 ```
 
 :::
 
-Elas valem na hora: não precisa recarregar o VS Code. Todas as configurações
-da extensão estão em [Configurações](../03-reference/settings.mdx).
+Vale na hora: não precisa recarregar o VS Code. Todas as configurações da
+extensão estão em [Configurações](../03-reference/settings.mdx), onde também dá
+para desligar o autocompletar ou o hover.
 
 > [!TIP] Formatar ao salvar
 >
@@ -51,7 +47,6 @@ da extensão estão em [Configurações](../03-reference/settings.mdx).
 
 ## Encontrou um problema?
 
-Esses recursos são experimentais porque precisam ser testados em mais mods reais.
-Se uma sugestão estiver errada ou o formatador fizer algo inesperado,
-[avise](../04-help/reporting-issues.mdx): é assim que eles deixam de ser
-experimentais.
+O formatador é experimental porque precisa ser testado em mais mods reais.
+Se ele fizer algo inesperado, [avise](../04-help/reporting-issues.mdx): é assim
+que ele deixa de ser experimental.

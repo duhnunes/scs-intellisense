@@ -21,25 +21,25 @@
 
 ## Features
 
-Always on:
+On from the start:
 
 - 🎨 **Semantic highlighting**: class names (including namespaces such as `ui::`), unit names, attribute keys, values, comments and `@include`.
 - 🔍 **Diagnostics**: structural errors (missing `:`, `{` or `}`), invalid class and unit names, duplicate unit names in a file, misplaced `@include`, missing final newline, and, from the schema database, attribute keys the class doesn't have, `enum` values it doesn't list (typos), and values of the wrong type (`price: abc`, a `float3` with two numbers, `use_perlin: yes`).
 - 🔧 **Quick fixes** (light bulb, `Ctrl+.`) for problems with one obvious fix: a missing `:` or final newline, `a..b` in a unit name, an unmatched quote, an indented `@include`, a misspelled attribute key or `enum` value, a quoted number.
 - 📎 **`@include` paths**: type `@include "` to pick a `.sui` file or folder.
+- 💡 **Completion** for `class_name`, attribute keys, `enum` values (`part_type: ` → `factory`, `aftermarket`...), units for pointers, from the same file and the rest of the mod (filtered by the class the attribute expects), and the mod's own files for attributes that take one (`model: "/vehicle/..."` lists only `.pmd`), and a sound bank's events after its `#` (from the `.bank.guids` FMOD Studio writes).
+- 🖱️ **Hover** with descriptions of classes and attributes.
 - 🧭 **Outline, breadcrumbs and Go to Symbol** for units, attributes and includes.
 - 🧩 **`.sui` fragments** (bare attributes pasted into a unit by `@include`) get completion, hover and the same checks as the unit that includes them.
 - 🔗 **Go to Definition, Find References and Rename (F2)** for unit names, across every file of the open folder: Ctrl+click a pointer to jump to its unit, and renaming a unit updates every pointer to it. Ctrl+click a path (`model: "/vehicle/..."`, `@include`) to open the file, Shift+F12 to see who else uses it.
 - 📦 **Paths follow your files:** rename or move a file or folder in VS Code, and every `@include`, file path (`model: "/vehicle/..."`) texture path in `.mat`/`.tobj` files and sound bank in `.soundref` files pointing to it is updated, with the changed lines marked until you save. `.mat` files are saved right away, and so is everything past 6 other files (settings), instead of leaving dozens of tabs open.
 - 📂 **File icons** for SCS file types.
 
-Experimental (off by default):
+Experimental (off by default while it is tested on more mods):
 
-- 💡 **Completion** for `class_name`, attribute keys, `enum` values (`part_type: ` → `factory`, `aftermarket`...), units for pointers, from the same file and the rest of the mod (filtered by the class the attribute expects), and the mod's own files for attributes that take one (`model: "/vehicle/..."` lists only `.pmd`), and a sound bank's events after its `#` (from the `.bank.guids` FMOD Studio writes).
-- 🖱️ **Hover** with descriptions of classes and attributes.
 - ✨ **Formatter**: Format Document and Format Selection, plus **Check Formatting of All Files** and **Format All Files** for the whole workspace.
 
-To turn experimental features on, open the Settings (`Ctrl+,`), search for `@ext:DuHNunes.scs-intellisense`, and check the ones you want. They take effect right away. See the [documentation](https://docs.duhnunes.dev/scs-intellisense/docs) for how to use every feature, every setting and every command.
+To turn the formatter on, open the Settings (`Ctrl+,`), search for `@ext:DuHNunes.scs-intellisense`, and check **Formatter: Enabled**. It takes effect right away. See the [documentation](https://docs.duhnunes.dev/scs-intellisense/docs) for how to use every feature, every setting and every command.
 
 ## Tested against the game
 
@@ -55,7 +55,7 @@ Completion and hover read class and attribute information from a separate reposi
 
 ## Reporting problems
 
-Open an [issue](https://github.com/duhnunes/scs-intellisense/issues). The most useful report is an error on a file that **the game loads fine**: include the part of the file and its path (for example `def/world/mover.allflags.sii`).
+Open an [issue](https://github.com/duhnunes/scs-intellisense/issues), or post in the [forum topic](https://forum.scssoft.com/viewtopic.php?t=354578) if you don't have a GitHub account. The most useful report is an error on a file that **the game loads fine**: include the part of the file and its path (for example `def/world/mover.allflags.sii`).
 
 ## Development
 

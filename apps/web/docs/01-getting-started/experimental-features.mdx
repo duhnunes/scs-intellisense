@@ -1,21 +1,19 @@
 ---
 title: Experimental features
-description: Turn on completion, hover and the formatter.
+description: Turn on the formatter.
 order: 4
 ---
 
-Three features are **off by default** while they're being tested on more mods:
+One feature is **off by default** while it's being tested on more mods:
 
 | Feature | What it does |
 | :------ | :----------- |
-| [Completion](../02-features/completion.mdx) | Suggests class names, attribute keys, values, units and files as you type |
-| [Hover](../02-features/completion.mdx#hover) | Shows what a class or an attribute is when you point at it |
 | [Formatter](../02-features/formatter.mdx) | Fixes indentation, braces and spacing |
 
-Everything else (highlighting, diagnostics, quick fixes, navigation, path
-updates) is always on.
+Everything else (highlighting, diagnostics, quick fixes, completion, hover,
+navigation, path updates) is on from the start.
 
-## Turn them on
+## Turn it on
 
 :::tabs
 
@@ -24,8 +22,7 @@ updates) is always on.
 1. Open the Settings with :kbd[Ctrl + ,].
 2. Type `@ext:DuHNunes.scs-intellisense` in the search box to see only this
    extension's settings.
-3. Check **Completion: Enabled**, **Hover: Enabled** and **Formatter: Enabled**,
-   the ones you want.
+3. Check **Formatter: Enabled**.
 
 ### settings.json
 
@@ -33,15 +30,14 @@ Open the Command Palette (:kbd[Ctrl + Shift + P]), run **Preferences: Open User
 Settings (JSON)** and add:
 
 ```json title="settings.json"
-"scs-intellisense.completion.enabled": true,
-"scs-intellisense.hover.enabled": true,
 "scs-intellisense.formatter.enabled": true
 ```
 
 :::
 
-They take effect right away: there's no need to reload VS Code. Every setting
-of the extension is listed in [Settings](../03-reference/settings.mdx).
+It takes effect right away: there's no need to reload VS Code. Every setting
+of the extension is listed in [Settings](../03-reference/settings.mdx), where
+you can also turn completion or hover off.
 
 > [!TIP] Formatting on save
 >
@@ -51,7 +47,7 @@ of the extension is listed in [Settings](../03-reference/settings.mdx).
 
 ## Found a problem?
 
-These features are experimental because they need testing on more real mods.
-If a suggestion is wrong or the formatter does something unexpected,
-please [report it](../04-help/reporting-issues.mdx): that's how they leave the
+The formatter is experimental because it needs testing on more real mods.
+If it does something unexpected, please
+[report it](../04-help/reporting-issues.mdx): that's how it leaves the
 experimental stage.
