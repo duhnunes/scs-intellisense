@@ -8,6 +8,7 @@ import type {
   SiiSeverity,
 } from '../interfaces/structure'
 import { asFragmentDocument } from '../index/fragments'
+import { validateLocalPointers } from './localPointers'
 import { validateSiiDocument } from './rules'
 import {
   validateAttributeKeys,
@@ -40,12 +41,15 @@ export interface CheckedDocument {
  *  by diagnostics and quick fixes, so both always see the same issues.
  *  With `schemaFor`, the rules that need the schema run too, for the
  *  classes it has loaded; `fragmentClass` gives a .sui fragment the class
- *  of the units that @include it. */
+ *  of the units that @include it. `nearbyNameless`, the nameless units of
+ *  the files @included with this one, turns on the check for pointers to
+ *  missing ones (validateLocalPointers()). */
 export function checkDocument(
   doc: TextDocument,
   enabledSeverities: SiiSeverity[] = DEFAULT_ENABLED_SEVERITIES,
   schemaFor?: SchemaLookup,
-  fragmentClass?: string
+  fragmentClass?: string,
+  nearbyNameless?: ReadonlySet<string>
 ): CheckedDocument {
   const ext = detectExtFromUri(doc.uri)
   const mode = detectModeFromExt(ext)
@@ -75,6 +79,9 @@ export function checkDocument(
           ...validateAttributeKeys(classed, schemaFor),
           ...validateEnumValues(classed, schemaFor),
           ...validateValueTypes(classed, schemaFor),
+          ...(nearbyNameless
+            ? validateLocalPointers(classed, schemaFor, nearbyNameless)
+            : []),
         ]
       : []),
   ].filter((issue) => enabledSeverities.includes(issue.severity ?? 'error'))

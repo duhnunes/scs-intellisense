@@ -152,6 +152,8 @@ export type SiiIssueCode =
   | 'invalid-number'
   | 'invalid-vector'
   | 'invalid-bool'
+  // Needs the workspace index too (localPointers.ts)
+  | 'unknown-nameless-unit'
 
 export interface SiiIssue {
   code: SiiIssueCode

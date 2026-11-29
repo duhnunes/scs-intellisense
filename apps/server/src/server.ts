@@ -100,13 +100,14 @@ initLogger(connection)
 const logger = getLogger()
 
 registerSemantic(connection, documents)
-// Once the folders are read, or a file changes on disk, open .sui
-// fragments are checked again with their including units' class.
+// Once the folders are read, or a file changes on disk, open files are
+// checked again: a .sui fragment with its including units' class, and any
+// file's nameless pointers against the files @included with it.
 const workspaceIndex = registerIndex(
   connection,
   documents,
   () => schemaClient,
-  () => recheckOpenFragments()
+  () => recheckOpenDocuments()
 )
 
 // The single schema fetch/cache instance for this server process.
@@ -597,23 +598,25 @@ connection.onNotification('scsIntellisense/updateSettings', (raw: unknown) => {
 
 documents.onDidChangeContent((change) => {
   publishDiagnostics(change.document)
-  recheckOpenFragments(change.document.uri)
+  recheckOpenDocuments(change.document.uri)
 })
 
-let fragmentRecheck: NodeJS.Timeout | undefined
+let openRecheck: NodeJS.Timeout | undefined
 
 /**
- * A .sui fragment's checks depend on the files that @include it, so an
- * open one is checked again when any other file changes (in the editor,
- * on disk, or once the folders are read), after a short pause so typing
- * elsewhere doesn't redo it on every key.
+ * A file's checks depend on others: a .sui fragment's class on the files
+ * that @include it, and a nameless pointer on the units of the files
+ * @included with it. So open files are checked again when any other file
+ * changes (in the editor, on disk, or once the folders are read), after a
+ * short pause so typing elsewhere doesn't redo them on every key. The
+ * pause also lets a finished read count as ready (isReady()) before they
+ * run.
  */
-function recheckOpenFragments(exceptUri?: string): void {
-  clearTimeout(fragmentRecheck)
-  fragmentRecheck = setTimeout(() => {
+function recheckOpenDocuments(exceptUri?: string): void {
+  clearTimeout(openRecheck)
+  openRecheck = setTimeout(() => {
     for (const doc of documents.all())
-      if (doc.uri !== exceptUri && doc.uri.toLowerCase().endsWith('.sui'))
-        publishDiagnostics(doc)
+      if (doc.uri !== exceptUri) publishDiagnostics(doc)
   }, 300)
 }
 
@@ -639,6 +642,16 @@ function fragmentClassOf(uri: string): string | undefined {
   return file ? fragmentClassName(index.classesOf(file)) : undefined
 }
 
+/** The nameless units of the files @included with this one, for the
+ *  check on pointers to missing ones; undefined (no check) until the
+ *  folders are read, or when some of those files can't be. */
+function namelessUnitsAround(uri: string): Set<string> | undefined {
+  if (!workspaceIndex.isReady()) return undefined
+  const index = getWorkspaceIndex()
+  const file = index.get(uri)
+  return file ? index.namelessUnitsAround(file) : undefined
+}
+
 /**
  * Sends a document's diagnostics, with the schema rules for every class
  * whose file is in memory. If some class file isn't loaded yet, it's
@@ -653,7 +666,8 @@ function publishDiagnostics(doc: TextDocument): void {
       doc,
       settings.enabledSeverities,
       loadedSchema,
-      fragmentClassOf(doc.uri)
+      fragmentClassOf(doc.uri),
+      namelessUnitsAround(doc.uri)
     )
     connection.sendDiagnostics({
       uri: doc.uri,

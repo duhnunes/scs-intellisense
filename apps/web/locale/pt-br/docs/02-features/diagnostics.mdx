@@ -58,11 +58,20 @@ conhece todas as classes do jogo, seus atributos e os tipos deles:
 | Um número negativo onde só 0 ou mais é permitido | `unlock: -5` | Warning |
 | Um vetor com a quantidade errada de números | `color: (1.0, 0.5)` onde vão três | Warning |
 | Algo que não é true nem false | `use_perlin: yes` | Warning |
+| Um ponteiro para uma unit sem nome que não existe | `accessories[]: .whel_3` | Warning |
 
 As listas de atributos vêm do próprio jogo, então um atributo desconhecido quase
 sempre é um erro de digitação. Os números são aceitos em todas as formas que os
 arquivos do jogo usam: `1.5`, `+6`, `2e-6`, `25.0f`, `&3f800000`, `0x10DE` e `nil`;
 um bool também pode ser `0` ou `1`.
+
+Uma unit sem nome (`.wheel_3`) só existe no próprio arquivo, então um ponteiro
+para ela não pode citar uma unit do jogo ou de outro mod: se ela não está lá, é um
+erro de digitação ou uma unit que foi renomeada ou apagada. "O próprio arquivo"
+inclui os arquivos que ele inclui com `@include` e, para um `.sui`, os arquivos que
+o incluem. Quando um deles é um arquivo do jogo (ou qualquer arquivo fora da pasta
+aberta), a extensão não enxerga o conteúdo e não diz nada. Ponteiros para units com
+nome, como `cabin: cabin.x`, nunca são verificados, já que podem ser do jogo.
 
 Todas essas verificações também funcionam dentro de um
 [fragmento `.sui`](../01-getting-started/your-mod.mdx#fragmentos-sui), usando a classe da

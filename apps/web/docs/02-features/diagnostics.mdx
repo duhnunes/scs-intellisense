@@ -56,11 +56,20 @@ every class of the game, its attributes and their types:
 | A negative number where only 0 or more is allowed | `unlock: -5` | Warning |
 | A vector with the wrong count of numbers | `color: (1.0, 0.5)` for three | Warning |
 | Something other than true or false | `use_perlin: yes` | Warning |
+| A pointer to a nameless unit that isn't there | `accessories[]: .whel_3` | Warning |
 
 The attribute lists come from the game itself, so an unknown attribute is almost
 always a typo. Numbers are accepted in every form the game's own files use: `1.5`,
 `+6`, `2e-6`, `25.0f`, `&3f800000`, `0x10DE` and `nil`; a bool can also be `0` or
 `1`.
+
+A nameless unit (`.wheel_3`) exists only in its own file, so a pointer to one
+can't name a unit of the game or of another mod: if it isn't there, it's a typo or a
+unit that was renamed or deleted. "Its own file" includes the files it
+`@include`s, and for a `.sui`, the files that include it. When one of those
+is a game file (or any file outside your open folder), the extension can't see
+inside it and says nothing. Pointers to named units, like `cabin: cabin.x`, are
+never checked, since they may be the game's.
 
 All of these checks also work inside a
 [`.sui` fragment](../01-getting-started/your-mod.mdx#sui-fragments), using the class of

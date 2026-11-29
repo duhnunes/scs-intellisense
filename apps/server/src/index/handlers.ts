@@ -58,6 +58,9 @@ export function registerIndex(
 ): {
   onInitialize: (params: InitializeParams) => void
   onInitialized: () => void
+  /** The folders are read (every read so far has ended). Before that, a
+   *  file's @include group may be missing files not read yet. */
+  isReady: () => boolean
 } {
   let folders: string[] = []
   let linkSupport = false
@@ -427,7 +430,9 @@ export function registerIndex(
     }
   })
 
-  return { onInitialize, onInitialized }
+  const isReady = () => reads > 0 && readsDone === reads
+
+  return { onInitialize, onInitialized, isReady }
 }
 
 /** What the server declares for these features. */

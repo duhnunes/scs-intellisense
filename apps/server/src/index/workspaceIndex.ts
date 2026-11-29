@@ -258,6 +258,66 @@ export class WorkspaceIndex {
     return [...classes]
   }
 
+  /**
+   * The nameless units (".x") `file` can point to besides its own: those
+   * of the files it's read with. The game pastes each @include into the
+   * including file, so what a file sees is, for each .sii it ends up in
+   * (itself, or every .sii that includes it, through other .sui too),
+   * that .sii with all its includes, nested ones too. When two .sii
+   * include one .sui, the .sui sees the units of both, which can only
+   * hide a missing unit, never invent one.
+   *
+   * Undefined when one of those files can't be read, so nothing can be
+   * said: an @include of a file not in the index (the game's, or missing),
+   * or a .sui no indexed file includes (its includer may be the game's).
+   * Only the files on those paths count: a missing include elsewhere in
+   * a .sui's other includers says nothing about this one (in ATS 1.61,
+   * one missing file silenced 2,899 pointers of unrelated files when every
+   * file linked by @include counted).
+   */
+  namelessUnitsAround(file: IndexedFile): Set<string> | undefined {
+    // Up: the .sii this file ends up in.
+    const tops = new Set<IndexedFile>()
+    const seenUp = new Set<IndexedFile>([file])
+    const up = [file]
+    while (up.length > 0) {
+      const current = up.pop()!
+      const includers = this.includers.get(current.key)
+      if (!includers?.size) {
+        if (current.key.endsWith('.sui')) return undefined
+        tops.add(current)
+        continue
+      }
+      for (const other of includers)
+        if (!seenUp.has(other)) {
+          seenUp.add(other)
+          up.push(other)
+        }
+    }
+    // Down: each of them with every file it includes.
+    const seen = new Set<IndexedFile>(tops)
+    const down = [...tops]
+    while (down.length > 0) {
+      const current = down.pop()!
+      for (const include of current.includes) {
+        const target = this.files.get(include.target)
+        if (!target) return undefined
+        if (!seen.has(target)) {
+          seen.add(target)
+          down.push(target)
+        }
+      }
+    }
+    const names = new Set<string>()
+    for (const member of seen)
+      if (member !== file)
+        for (const unit of member.units) {
+          const name = unquote(unit.name)
+          if (name.startsWith('.')) names.add(name)
+        }
+    return names
+  }
+
   private setFromBytes(filePath: string, bytes: Uint8Array): void {
     const decoded = decodeSiiFile(bytes)
     if (!decoded.ok) {
