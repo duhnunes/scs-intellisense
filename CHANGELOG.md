@@ -1,5 +1,13 @@
 # Changelog
 
+[compare changes](https://github.com/duhnunes/scs-intellisense/compare/0.9.0...0.10.0)
+### Features
+
+* color .mat, text .tobj, .soundref and .bank.guids files ([14091ab](https://github.com/duhnunes/scs-intellisense/commit/14091ab4a6c2934df1985a2482cd08a40e2f5545))
+* **diagnostics:** warn about pointers to nameless units that don't exist ([8869e59](https://github.com/duhnunes/scs-intellisense/commit/8869e595da3dc4f31ead87597cacb0845193850a))
+* **navigation:** follow [@include](https://github.com/include) for nameless units ([6015b65](https://github.com/duhnunes/scs-intellisense/commit/6015b65ae884d031bb87ea2fcc8342d648553ab0))
+* turn completion and hover on by default and add Report Issue on GitHub ([c891df7](https://github.com/duhnunes/scs-intellisense/commit/c891df77a84e7619adb4f573b918bcf4b187dc97))
+
 [compare changes](https://github.com/duhnunes/scs-intellisense/compare/0.8.0...0.9.0)
 ### Features
 
