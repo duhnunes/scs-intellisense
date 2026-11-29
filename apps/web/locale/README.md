@@ -67,6 +67,30 @@ the old entry. The code
 examples and the extension's messages on the page stay in English, as the
 extension shows them.
 
+## Translate the site's interface and the sidebar
+
+Everything around the pages, the site's own buttons and labels (**On this
+page**, **Copy code**, the search box) and the sidebar's category names
+(**Getting Started**, **Features**), lives in `locale/<language>/_labels.json`.
+The same command creates it, or adds what it is missing, with empty values:
+
+```json
+{
+  "interface": {
+    "On this page": "Nesta página",
+    "Version {version}": "Versão {version}"
+  },
+  "categories": {
+    "Features": "Recursos"
+  }
+}
+```
+
+Keep words in braces, like `{version}`, exactly as they are: the site puts a
+value there, and a translation that changes them isn't used. An empty value
+shows in English. [`pt-br/_labels.json`](./pt-br/_labels.json) is a complete
+example.
+
 ## Add a new language
 
 1. Create `locale/<tag>/docs/`, where `<tag>` is the language tag in lowercase:
@@ -79,8 +103,10 @@ extension shows them.
 
    Until it is there, the site doesn't show the language, even with the pages
    in place.
-3. Run `pnpm rdx i18n sync` to create the language's `home.json` (see
-   [Translate the homepage](#translate-the-homepage)).
+3. Run `pnpm rdx i18n sync` to create the language's `home.json` and
+   `_labels.json` (see [Translate the homepage](#translate-the-homepage) and
+   [Translate the site's interface](#translate-the-sites-interface-and-the-sidebar)).
+   Without `_labels.json`, the site's own buttons stay in English.
 
 ## Check your work
 
