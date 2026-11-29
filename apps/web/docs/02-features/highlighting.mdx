@@ -1,6 +1,6 @@
 ---
 title: Highlighting and icons
-description: Colors by meaning for .sii and .sui files, and icons for SCS file types.
+description: Colors by meaning for .sii, .sui, .mat, .tobj, .soundref and .bank.guids files, and icons for SCS file types.
 order: 1
 ---
 
@@ -25,6 +25,20 @@ Settings (`scs-intellisense.semanticHighlighting`).
 
 Bracket pair colorization ignores brackets inside comments and strings, so a
 `{` in a comment never throws the colors off.
+
+### Materials, textures and sound references
+
+The other SCS text files get colors too, the same ones as in a `.sii`:
+
+| File | What gets a color |
+| :--- | :---------------- |
+| `.mat` | The blocks (`effect`, `texture`) like class names, keys, numbers, vectors (`{ 1.0, 1.0, 1.0 }`), names such as `default`, paths and `#` comments |
+| `.tobj` | The lines (`map`, `addr`, `trilinear`) like keys, the values after them (`2d`, `repeat`) and the texture paths. Only a `.tobj` in text, as in a mod's source: the game's and converted ones are binary |
+| `.soundref` | `source` and the sound it points to |
+| `.bank.guids` | The GUID, the type (`event`, `bus`, `parameter`) and the path, the part a sound id names after `bank#` |
+
+These colors come from the extension's grammars, not from semantic highlighting,
+so **Semantic Highlighting** doesn't turn them off.
 
 ## File icons
 
@@ -54,8 +68,9 @@ tabs:
 The source formats (`.pim`, `.pit`, `.pic`, `.pia`, `.pip`) are what SCS Blender
 Tools exports, before SCS's converter turns them into the game's formats.
 
-Only `.sii` and `.sui` get colors and checks. The other types get an icon so they
-are easy to tell apart. In `.mat`, `.tobj` and `.soundref` files, the paths are
+Only `.sii` and `.sui` get checks, and only they and the files in
+[Materials, textures and sound references](#materials-textures-and-sound-references)
+get colors. The other types get an icon so they are easy to tell apart. In `.mat`, `.tobj` and `.soundref` files, the paths are
 also links and follow moved files: see [Navigation](./navigation.mdx#open-a-file-from-its-path)
 and [Moving and renaming files](./moving-files.mdx).
 

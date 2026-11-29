@@ -299,7 +299,8 @@
         "icon": {
           "dark": "./public/extensions/mat.png",
           "light": "./public/extensions/mat.png"
-        }
+        },
+        "configuration": "./language-configuration-mat.json"
       },
       {
         "id": "sndr",
@@ -360,6 +361,26 @@
         "language": "sui",
         "scopeName": "source.sui",
         "path": "./syntaxes/sui.tmLanguage.json"
+      },
+      {
+        "language": "mat",
+        "scopeName": "source.scs-mat",
+        "path": "./syntaxes/mat.tmLanguage.json"
+      },
+      {
+        "language": "tobj",
+        "scopeName": "source.scs-tobj",
+        "path": "./syntaxes/tobj.tmLanguage.json"
+      },
+      {
+        "language": "sndr",
+        "scopeName": "source.scs-soundref",
+        "path": "./syntaxes/soundref.tmLanguage.json"
+      },
+      {
+        "language": "bnk-guids",
+        "scopeName": "source.scs-bank-guids",
+        "path": "./syntaxes/bank-guids.tmLanguage.json"
       }
     ],
     "commands": [

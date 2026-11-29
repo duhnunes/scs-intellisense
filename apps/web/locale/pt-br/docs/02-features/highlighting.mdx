@@ -1,6 +1,6 @@
 ---
 title: Realce e ícones
-description: Cores por significado para arquivos .sii e .sui, e ícones para os tipos de arquivo da SCS.
+description: Cores por significado para arquivos .sii, .sui, .mat, .tobj, .soundref e .bank.guids, e ícones para os tipos de arquivo da SCS.
 order: 1
 ---
 
@@ -25,6 +25,20 @@ configurações (`scs-intellisense.semanticHighlighting`).
 
 A colorização de pares de chaves ignora as chaves dentro de comentários e strings,
 então uma `{` num comentário nunca bagunça as cores.
+
+### Materiais, texturas e referências de som
+
+Os outros arquivos de texto da SCS também ganham cores, as mesmas de um `.sii`:
+
+| Arquivo | O que ganha cor |
+| :------ | :-------------- |
+| `.mat` | Os blocos (`effect`, `texture`) como nomes de classe, chaves, números, vetores (`{ 1.0, 1.0, 1.0 }`), nomes como `default`, caminhos e comentários `#` |
+| `.tobj` | As linhas (`map`, `addr`, `trilinear`) como chaves, os valores depois delas (`2d`, `repeat`) e os caminhos das texturas. Só um `.tobj` em texto, como no código-fonte de um mod: os do jogo e os convertidos são binários |
+| `.soundref` | O `source` e o som que ele indica |
+| `.bank.guids` | O GUID, o tipo (`event`, `bus`, `parameter`) e o caminho, a parte que um id de som cita depois de `bank#` |
+
+Essas cores vêm das gramáticas da extensão, não do realce semântico, então
+**Semantic Highlighting** não as desliga.
 
 ## Ícones de arquivo
 
@@ -54,8 +68,9 @@ editor:
 Os formatos fonte (`.pim`, `.pit`, `.pic`, `.pia`, `.pip`) são o que o SCS Blender
 Tools exporta, antes de o conversor da SCS transformá-los nos formatos do jogo.
 
-Só `.sii` e `.sui` ganham cores e verificações. Os outros tipos ganham um ícone para
-ficarem fáceis de distinguir. Nos arquivos `.mat`, `.tobj` e `.soundref`, os caminhos
+Só `.sii` e `.sui` ganham verificações, e só eles e os arquivos de
+[Materiais, texturas e referências de som](#materiais-texturas-e-referências-de-som)
+ganham cores. Os outros tipos ganham um ícone para ficarem fáceis de distinguir. Nos arquivos `.mat`, `.tobj` e `.soundref`, os caminhos
 também são links e acompanham arquivos movidos: veja
 [Navegação](./navigation.mdx#abrir-um-arquivo-pelo-caminho) e
 [Mover e renomear arquivos](./moving-files.mdx).

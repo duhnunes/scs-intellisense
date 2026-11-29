@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SCS Sound Reference",
+  "scopeName": "source.scs-soundref",
+  "comment": "A .soundref is one line, `source=\"/sound/x.bank#event\"` (all 860 in ATS 1.61). Scopes mirror the .sii colors: the key like an attribute key, the value as a string.",
+  "patterns": [
+    {
+      "match": "^\\s*([A-Za-z_]\\w*)\\s*(=)",
+      "captures": {
+        "1": { "name": "variable.parameter.scs-soundref" },
+        "2": { "name": "punctuation.separator.key-value.scs-soundref" }
+      }
+    },
+    {
+      "name": "string.quoted.double.scs-soundref",
+      "begin": "\"",
+      "end": "\"|$"
+    }
+  ]
+}

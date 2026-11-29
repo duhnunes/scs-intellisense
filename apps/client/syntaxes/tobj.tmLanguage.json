@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SCS Texture Object",
+  "scopeName": "source.scs-tobj",
+  "comment": "Text .tobj files (a mod's source; the game's and converted ones are binary and never open as text): a directive at the start of a line (`map`, `addr`, `trilinear`, `color_space`...) followed by words or texture paths, on the same line or indented below (`map cube` then six paths). The converter's link files (`version:4` then paths) fit too. Scopes mirror the .sii colors: directives like attribute keys, values like tokens, paths like strings.",
+  "patterns": [
+    { "include": "#version" },
+    { "include": "#directive" },
+    { "include": "#path" },
+    { "include": "#token" }
+  ],
+  "repository": {
+    "version": {
+      "match": "^(version)(:)(\\d+)",
+      "captures": {
+        "1": { "name": "variable.parameter.scs-tobj" },
+        "2": { "name": "punctuation.separator.colon.scs-tobj" },
+        "3": { "name": "constant.numeric.scs-tobj" }
+      }
+    },
+    "directive": {
+      "match": "^[A-Za-z_]\\w*",
+      "name": "variable.parameter.scs-tobj"
+    },
+    "path": {
+      "comment": "A texture: starts with `/`, or is a file name with an extension (`barn_a.tga`).",
+      "match": "(?<!\\S)(?:/\\S*|[^\\s/]+\\.[A-Za-z0-9]+)(?!\\S)",
+      "name": "string.unquoted.path.scs-tobj"
+    },
+    "token": {
+      "match": "[A-Za-z0-9_]+",
+      "name": "entity.name.function.scs-tobj"
+    }
+  }
+}

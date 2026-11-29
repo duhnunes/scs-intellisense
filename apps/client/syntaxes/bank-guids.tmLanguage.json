@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "FMOD Bank GUIDs",
+  "scopeName": "source.scs-bank-guids",
+  "comment": "FMOD Studio's x.bank.guids, written next to each bank: one `{guid} type:/path` per line (`event`, `bus`, `parameter`, `bank`, ...); paths may have spaces (`parameter:/Event Cone Angle`). Scopes mirror the .sii colors: the GUID like a number, the type like a token, the path like a string (what a sound id names after `bank#`). Checked on every .bank.guids of ATS 1.61 (175 files).",
+  "patterns": [
+    {
+      "match": "^\\s*(\\{)([0-9A-Fa-f-]+)(\\})",
+      "captures": {
+        "1": { "name": "punctuation.definition.guid.begin.scs-bank-guids" },
+        "2": { "name": "constant.numeric.guid.scs-bank-guids" },
+        "3": { "name": "punctuation.definition.guid.end.scs-bank-guids" }
+      }
+    },
+    {
+      "match": "\\b([A-Za-z_]\\w*)(:)(/.*?)\\s*$",
+      "captures": {
+        "1": { "name": "entity.name.function.scs-bank-guids" },
+        "2": { "name": "punctuation.separator.colon.scs-bank-guids" },
+        "3": { "name": "string.unquoted.path.scs-bank-guids" }
+      }
+    }
+  ]
+}

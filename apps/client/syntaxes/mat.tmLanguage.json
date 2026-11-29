@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SCS Material",
+  "scopeName": "source.scs-mat",
+  "comment": "SCS material files (.mat), written by SCS Blender Tools' converter: `key : value`, `key[n] : value`, `{ a, b, c }` vectors and `name : \"x\" {` blocks (`effect`/`material`, `texture`), `#` comments. Scopes mirror the .sii colors: a block's name like a class, keys like attribute keys, bare words like tokens. Checked on every .mat of ATS 1.61 and ATS Expansion (scripts in the session notes).",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#block-header" },
+    { "include": "#attribute" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.scs-mat",
+      "begin": "#",
+      "end": "$"
+    },
+    "block-header": {
+      "comment": "`texture : \"texture_base\" {`: a block always has a quoted name (`diffuse : { 1, 1, 1 }` is a vector, not a block). The `{` can also be on the next line, which a grammar can't see: only `effect`/`material` are then taken as a block (461 in ATS 1.61, ATS Expansion and two mods; neither ever holds a plain value). `texture` with `{` on the next line (5) stays an attribute, since `texture : \"/x.tobj\"` without a block exists too (317).",
+      "patterns": [
+        {
+          "match": "^\\s*([A-Za-z_]\\w*)\\s*(:)\\s*(\"[^\"]*\")\\s*(?=\\{)",
+          "captures": {
+            "1": { "name": "entity.name.type.class.scs-mat" },
+            "2": { "name": "punctuation.separator.colon.scs-mat" },
+            "3": { "name": "string.quoted.double.scs-mat" }
+          }
+        },
+        {
+          "match": "^\\s*(effect|material)\\s*(:)\\s*(\"[^\"]*\")\\s*(?=#|$)",
+          "captures": {
+            "1": { "name": "entity.name.type.class.scs-mat" },
+            "2": { "name": "punctuation.separator.colon.scs-mat" },
+            "3": { "name": "string.quoted.double.scs-mat" }
+          }
+        }
+      ]
+    },
+    "attribute": {
+      "begin": "^\\s*([A-Za-z_]\\w*)(?:(\\[)(\\d*)(\\]))?\\s*(:)",
+      "beginCaptures": {
+        "1": { "name": "variable.parameter.scs-mat" },
+        "2": { "name": "punctuation.definition.array.begin.scs-mat" },
+        "3": { "name": "constant.numeric.scs-mat" },
+        "4": { "name": "punctuation.definition.array.end.scs-mat" },
+        "5": { "name": "punctuation.separator.colon.scs-mat" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#string" },
+        { "include": "#number" },
+        { "include": "#punctuation" },
+        { "include": "#token" }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.scs-mat",
+      "begin": "\"",
+      "end": "\"|$"
+    },
+    "number": {
+      "name": "constant.numeric.scs-mat",
+      "match": "(?<![\\w.])[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?(?![\\w.])"
+    },
+    "token": {
+      "name": "entity.name.function.scs-mat",
+      "match": "[A-Za-z_][\\w.]*"
+    },
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.definition.block.begin.scs-mat", "match": "\\{" },
+        { "name": "punctuation.definition.block.end.scs-mat", "match": "\\}" },
+        { "name": "punctuation.separator.comma.scs-mat", "match": "," }
+      ]
+    }
+  }
+}
