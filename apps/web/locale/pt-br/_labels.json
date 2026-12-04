@@ -87,7 +87,6 @@
     "View Markdown": "Ver Markdown",
     "Open in Claude": "Abrir no Claude",
     "Open in ChatGPT": "Abrir no ChatGPT",
-    "Read {page} from the {project} documentation. Every page is listed at {index}. Use them to answer my questions about {project}.": "Leia {page} da documentação do {project}. Todas as páginas estão listadas em {index}. Use-as para responder às minhas perguntas sobre o {project}.",
     "Page Markdown copied to clipboard.": "Markdown da página copiado para a área de transferência.",
     "Could not copy the page. Open View Markdown to copy it manually.": "Não foi possível copiar a página. Abra Ver Markdown para copiar manualmente.",
     "Copy link to this section": "Copiar link para esta seção",
@@ -124,7 +123,8 @@
     "Page not found": "Página não encontrada",
     "We couldn't find what you were looking for.": "Não encontramos o que você estava procurando.",
     "Please contact the owner of the site that led you to this link and let them know the link is broken.": "Entre em contato com o responsável pelo site que indicou este link e informe que ele não está funcionando.",
-    "Go back to documentation": "Voltar para a documentação"
+    "Go back to documentation": "Voltar para a documentação",
+    "Read {page}, a page from {project}. Every page is listed at {index}. Use them to answer my questions about {project}.": "Leia {page}, uma página de {project}. Todas as páginas estão listadas em {index}. Use-as para responder às minhas perguntas sobre {project}."
   },
   "categories": {
     "Getting Started": "Primeiros passos",

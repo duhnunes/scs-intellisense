@@ -8,6 +8,14 @@
   --rdx-highlighting: #fe712e;
 }
 
+/* Table cells wrap. RDX keeps every cell on one line, so a sentence in the
+   last column made the table scroll sideways: since RDX 7.2 narrowed pages
+   to 720px, 4 of the 5 tables in Settings did, on any screen. Inline code
+   (a setting's name) still never breaks. */
+td[data-slot='table-cell'] {
+  white-space: normal;
+}
+
 /* Homepage (components/home.tsx). Code colors are Catppuccin, like the docs'
    code blocks: Latte on light, Mocha on dark. */
 .scs-home {

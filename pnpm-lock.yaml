@@ -129,8 +129,8 @@ importers:
   apps/web:
     dependencies:
       '@lexibase/rdx':
-        specifier: 7.1.0
-        version: 7.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 7.2.0
+        version: 7.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lexibase/rdx-i18n':
         specifier: ^1.0.14
         version: 1.0.14(react@19.3.1)
@@ -884,12 +884,12 @@ packages:
     resolution: {integrity: sha512-V2mi6NQhRPFq7ZN9zqwsr8YNeTjRT2CDlq5MHRB4bwWvAqzBKvT1G6XqtSUvdllHwfTPYSNiE0ZBF8nlYsLu3g==}
     engines: {node: ^22.18.0 || ^24.11.0}
 
-  '@lexibase/rdx-next@7.1.0':
-    resolution: {integrity: sha512-NJhnBPCR6rvoW9+E3HenFCDH/UuU/ZR888/ZnXWQCYzErvIadL+LYe5iSywHQIFyAmQBvjpt+GGftt+Sb7ZepA==}
+  '@lexibase/rdx-next@7.2.0':
+    resolution: {integrity: sha512-O1VHRC4Ruv0VDOYi6GNL4nM46iFXJicBT9lUgovHVjuDKwBb3svdJJTf55Xhn1lrGSqlw/SyrLmrj5LA/czkhg==}
     engines: {node: ^22.18.0 || ^24.11.0}
     hasBin: true
     peerDependencies:
-      '@lexibase/rdx-ui': ^4.0.0
+      '@lexibase/rdx-ui': ^4.2.0
       next: ^16.4.6
       react: ^19.3.1
       react-dom: ^19.3.1
@@ -906,16 +906,16 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  '@lexibase/rdx-ui@4.1.0':
-    resolution: {integrity: sha512-yUSAbgAEJdEOqhhHkx3O8HymBX2F2WS+Xxp5YgjPHiTk4x0aLPskzkOpbbHXgoDVYhMNHRB/jRhWgItUG8nkAw==}
+  '@lexibase/rdx-ui@4.2.0':
+    resolution: {integrity: sha512-mDC56XeEl6qyomtoL6Dn16Q9i9Vch/npAFqUaJX6V42FdW4asP5pDLA6AeC62AZOAUG4wsMKRqYASiTjgIhNVg==}
     engines: {node: ^22.18.0 || ^24.11.0}
     peerDependencies:
       next: ^16.4.6
       react: ^19.3.1
       react-dom: ^19.3.1
 
-  '@lexibase/rdx@7.1.0':
-    resolution: {integrity: sha512-gzpet3snSGaqfUlLKooSulKLWRTZ8j0M9Tol35tmnd0K8UUezfo897T8s8767/ProJGnvBO4QhqiHL1w1bC09g==}
+  '@lexibase/rdx@7.2.0':
+    resolution: {integrity: sha512-SnPf4NEDV6NPzcLP+1IgTiiPLfzozSA5D9HuyKcgxCxFxHpENq5dZuiXc2c5hUWFXL6SSDx+ycdvtAmYyevmGQ==}
     engines: {node: ^22.18.0 || ^24.11.0}
     hasBin: true
     peerDependencies:
@@ -5259,11 +5259,11 @@ snapshots:
       - react
       - supports-color
 
-  '@lexibase/rdx-next@7.1.0(@lexibase/rdx-ui@4.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lexibase/rdx-next@7.2.0(@lexibase/rdx-ui@4.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@lexibase/rdx-core': 4.0.1(react@19.3.1)
       '@lexibase/rdx-types': 2.9.0(react@19.3.1)
-      '@lexibase/rdx-ui': 4.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lexibase/rdx-ui': 4.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       cross-spawn: 7.0.6
       jiti: 2.7.0
       next: 16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5285,7 +5285,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@lexibase/rdx-ui@4.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lexibase/rdx-ui@4.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lexibase/rdx-types': 2.9.0(react@19.3.1)
@@ -5313,10 +5313,10 @@ snapshots:
       - date-fns
       - remix
 
-  '@lexibase/rdx@7.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lexibase/rdx@7.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@lexibase/rdx-next': 7.1.0(@lexibase/rdx-ui@4.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@lexibase/rdx-ui': 4.1.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lexibase/rdx-next': 7.2.0(@lexibase/rdx-ui@4.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lexibase/rdx-ui': 4.2.0(@types/react@19.3.0)(next@16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next: 16.4.6(@types/node@22.19.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
