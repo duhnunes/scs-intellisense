@@ -124,7 +124,9 @@
     "We couldn't find what you were looking for.": "Não encontramos o que você estava procurando.",
     "Please contact the owner of the site that led you to this link and let them know the link is broken.": "Entre em contato com o responsável pelo site que indicou este link e informe que ele não está funcionando.",
     "Go back to documentation": "Voltar para a documentação",
-    "Read {page}, a page from {project}. Every page is listed at {index}. Use them to answer my questions about {project}.": "Leia {page}, uma página de {project}. Todas as páginas estão listadas em {index}. Use-as para responder às minhas perguntas sobre {project}."
+    "Read {page}, a page from {project}. Every page is listed at {index}. Use them to answer my questions about {project}.": "Leia {page}, uma página de {project}. Todas as páginas estão listadas em {index}. Use-as para responder às minhas perguntas sobre {project}.",
+    "Outdated translation": "Tradução desatualizada",
+    "The {original} version of this page changed after this translation was last updated. Some content may be missing or out of date.": "A versão em {original} desta página mudou depois da última atualização desta tradução. Parte do conteúdo pode estar faltando ou desatualizada."
   },
   "categories": {
     "Getting Started": "Primeiros passos",
