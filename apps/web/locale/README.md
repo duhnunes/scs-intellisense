@@ -20,6 +20,14 @@ already useful.
 2. Translate `title` and `description` in the frontmatter (between the `---`
    lines). Keep `order` as it is.
 3. Translate the text, headings, table cells and callout titles.
+4. Mark it as up to date with the English page, from `apps/web`:
+
+   ```bash
+   pnpm rdx i18n mark locale/<language>/docs/02-features/formatter.mdx
+   ```
+
+   This adds a `sourceHash` line to the frontmatter: a fingerprint of the
+   English page as it is now. Don't edit it by hand.
 
 Keep these as they are in English:
 
@@ -127,6 +135,14 @@ Then open a pull request. The commit message is `docs: translate ... to <languag
 
 A translation doesn't update itself. When an English page changes, its
 translations need the same change; a pull request that changes an English page
-updates the translations it can and says which ones it couldn't. The same goes
+updates the translations it can and says which ones it couldn't.
+
+The site notices when a page falls behind: once the English page changes, its
+`sourceHash` no longer matches, so the translated page opens with an
+**Outdated translation** notice linking to the English one, and `pnpm build`
+lists it as a warning. After bringing the translation up to date, run
+`pnpm rdx i18n mark` on it again (step 4 of [Translate a page](#translate-a-page)).
+Only mark a page you actually updated: marking is what tells the site the
+translation matches. The same goes
 for the homepage: a pull request that adds or changes a `t('...')` phrase runs
 `pnpm rdx i18n sync`, so every `home.json` lists it.
